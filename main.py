@@ -63,17 +63,35 @@ while True:
     elif cmd == "quit":
         print("You walk away from the temple. Goodbye!")
         break
-    elif cmd. startswith("go"):
+    elif cmd == "go":
+        print("Go where? Example: go north")
+    elif cmd.startswith("go "):
         direction = cmd[3:].strip()
         if direction in room["exits"]:
-            current_room = room["exits"][direction]
-        show_room = True
+            next_room = room["exits"][direction]
+
+            if next_room == "sanctum" and "key" not in inventory:
+                print("The iron gate to the sanctum is locked. You need a key.")
+                continue
+
+            if next_room == "tunnel" and "lamp" not in inventory:
+                print("\nYou step into the pitch-black tunnel and slip on wet stone.")
+                print("You fall into the underground drop. GAME OVER.")
+                break
+
+            current_room = next_room
+            show_room = True
+        else:
+            print("You can't go that way.")
 
     elif cmd == "take":
         print("Take what? Example: take lamp")
     elif cmd.startswith("take "):
         item = cmd[5:].strip()
         if item in room["items"]:
+            if item == "key" and "rope" not in inventory:
+                print("The key is too far down the stepwell. You need a rope to reach it.")
+                continue
             room["items"].remove(item)
             inventory.append(item)
             print(f"You picked up the {item}.")
@@ -88,7 +106,4 @@ while True:
         show_room = True
         
     else:
-        print("You can't go that way.")
-
-else:
         print("I didn't get that. Try 'go north' or 'quit'.")
