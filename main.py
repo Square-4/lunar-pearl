@@ -41,10 +41,17 @@ rooms = {
 current_room = "courtyard"
 inventory =[]
 show_room = True
+moves = 10
 
 print("=== THE LUNAR PEARL ===")
-print("Type 'go north' to move, or 'quit' to leave.")
 print("Type 'help' to see the commands, or 'quit' to leave.")
+
+item_info = {
+    "lamp": "A brass oil lamp with a steady flame.",
+    "rope": "Sturdy braided rope, long enough to reach down a well.",
+    "key": "A heavy iron key covered in green moss.",
+    "pearl": "Smooth, cool, and glowing faintly like moonlight.",
+}
 
 while True:
     room = rooms[current_room]
@@ -74,6 +81,7 @@ while True:
     elif cmd == "quit":
         print("You walk away from the temple. Goodbye!")
         break
+
     elif cmd == "go":
         print("Go where? Example: go north")
     elif cmd.startswith("go "):
@@ -85,19 +93,35 @@ while True:
                 print("The iron gate to the sanctum is locked. You need a key.")
                 continue
 
+            moves += 1
+
             if next_room == "tunnel" and "lamp" not in inventory:
                 print("\nYou step into the pitch-black tunnel and slip on wet stone.")
                 print("You fall into the underground drop. GAME OVER.")
+                print(f"Total moves: {moves}")
                 break
 
             current_room = next_room
             show_room = True
+
             if current_room == "courtyard" and "pearl" in inventory:
                 print("\nYou place the Lunar Pearl back on the pedestal.")
                 print("Silver light fills the courtyard as the eclipse passes. YOU WIN!")
+                print(f"Total moves: {moves}")
                 break
         else:
             print("You can't go that way.")
+
+    elif cmd == "examine":
+        print("Examine what? Example: examine lamp")
+    elif cmd.startswith("examine "):
+        item = cmd[8:].strip()
+        if item in inventory:
+            print(item_info.get(item, "Nothing unusual about it."))
+        else:
+            print(f"You aren't carrying a {item}.")
+
+
 
     elif cmd == "take":
         print("Take what? Example: take lamp")
@@ -123,6 +147,7 @@ while True:
         print("Commands:")
         print("  go <dir> (or n, s, e, w) - move")
         print("  take <item>              - pick up an item")
+        print("  examine <item>           - inspect an item in your bag")
         print("  inv (or i)               - check inventory")
         print("  look (or l)              - look around the room")
         print("  help                     - show commands")
