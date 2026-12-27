@@ -41,7 +41,7 @@ rooms = {
 current_room = "courtyard"
 inventory =[]
 show_room = True
-moves = 10
+moves = 0
 
 print("=== THE LUNAR PEARL ===")
 print("Type 'help' to see the commands, or 'quit' to leave.")
