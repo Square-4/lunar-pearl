@@ -44,6 +44,7 @@ show_room = True
 
 print("=== THE LUNAR PEARL ===")
 print("Type 'go north' to move, or 'quit' to leave.")
+print("Type 'help' to see the commands, or 'quit' to leave.")
 
 while True:
     room = rooms[current_room]
@@ -57,6 +58,16 @@ while True:
         show_room= False
 
     cmd = input ("\n>").strip().lower()
+    shortcuts = {
+        "n": "go north",
+        "s": "go south",
+        "e": "go east",
+        "w": "go west",
+        "i": "inv",
+        "l": "look",
+    }
+    if cmd in shortcuts:
+        cmd = shortcuts[cmd]
 
     if cmd == "":
         continue
@@ -81,6 +92,10 @@ while True:
 
             current_room = next_room
             show_room = True
+            if current_room == "courtyard" and "pearl" in inventory:
+                print("\nYou place the Lunar Pearl back on the pedestal.")
+                print("Silver light fills the courtyard as the eclipse passes. YOU WIN!")
+                break
         else:
             print("You can't go that way.")
 
@@ -104,6 +119,13 @@ while True:
             print("Inventory:", ", ".join(inventory))
     elif cmd == "look":
         show_room = True
-        
+    elif cmd == "help":
+        print("Commands:")
+        print("  go <dir> (or n, s, e, w) - move")
+        print("  take <item>              - pick up an item")
+        print("  inv (or i)               - check inventory")
+        print("  look (or l)              - look around the room")
+        print("  help                     - show commands")
+        print("  quit                     - exit the game")
     else:
-        print("I didn't get that. Try 'go north' or 'quit'.")
+        print("I didn't get that. Type 'help' to see the commands.")
